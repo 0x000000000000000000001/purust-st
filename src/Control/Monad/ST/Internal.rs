@@ -84,7 +84,7 @@ pub fn Control_Monad_ST_Internal_foreach(
 
 #[inline]
 pub fn Control_Monad_ST_Internal_new_now(value: crate::UnknownType) -> crate::UnknownType {
-    crate::Value::Class(Rc::new(PurustSTRef(perceus_ptr::CellLock::new(value))))
+    crate::Value::FastClass(purust_core::PurustShared::from_rc(Rc::new(PurustSTRef(perceus_ptr::CellLock::new(value)))))
 }
 
 pub fn Control_Monad_ST_Internal_new(value: crate::UnknownType) -> crate::UnknownType {
